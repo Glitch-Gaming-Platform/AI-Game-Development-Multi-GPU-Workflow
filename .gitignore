@@ -1,0 +1,17 @@
+# Never publish developer credentials or private infrastructure
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.ppk
+id_rsa*
+id_ed25519*
+**/fleet.local.json
+**/fleet.private.json
+/private/
+/artifacts/
+/logs/
+/tmp/
+.DS_Store

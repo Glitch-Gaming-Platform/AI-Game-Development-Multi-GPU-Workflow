@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "note": "Illustrative inventory only. Copy to a private config; replace aliases and configure your own authenticated transport.",
+  "hosts": [
+    {
+      "alias": "game-linux-01",
+      "os": "linux",
+      "role": "build-gate",
+      "gpu": "NVIDIA T4",
+      "vram_gib": 16,
+      "vcpu": 4,
+      "ram_gib": 28,
+      "disk_gib": 320,
+      "max_exclusive_gpu_jobs": 1
+    },
+    {
+      "alias": "game-win-01",
+      "os": "windows",
+      "role": "graphics-qa",
+      "gpu": "NVIDIA T4",
+      "vram_gib": 16,
+      "vcpu": 8,
+      "ram_gib": 56,
+      "disk_gib": 320,
+      "max_exclusive_gpu_jobs": 1
+    }
+  ],
+  "defaults": {
+    "gpu_job_max_seconds": 1200,
+    "lock_wait_max_seconds": 900,
+    "minimum_free_disk_gib": 20
+  }
+}

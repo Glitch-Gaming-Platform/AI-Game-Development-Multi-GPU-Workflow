@@ -23,6 +23,14 @@ The project uses explicit host bookings and different resource lock classes to a
 
 An illustrative workflow: an agent fixes a loading issue, a Linux worker runs tests against the candidate, a Windows worker reproduces the transition in a real graphical session, and a separate worker compares frame-time data against a baseline. The coordinator accepts the change only after the required gates and visual evidence pass. Meanwhile an art lane on a different worker can refine assets without consuming the performance worker's GPU.
 
+## Why the fleet matters in practice
+
+The benefit is not simply having eight GPUs. Windows and Linux builds can be validated on their own operating systems while the developer continues on macOS. The physical reference device adds a different consumer graphics environment. This makes platform-specific errors visible earlier instead of waiting until a release candidate is built.
+
+The documented T4 fleet uses different CPU and system-memory allocations for Linux and Windows workers. These are useful execution environments, not a full low-end hardware matrix: the T4 GPU is shared as a model across them. To cover constrained player hardware, add smaller GPU/VRAM tiers, CPU and RAM limits for controlled experiments, and real target devices as appropriate.
+
+Offloading builds, Blender work, browser automation and performance runs also reduces pressure on the coordinator's workstation. Separate subagents can execute independent jobs without competing for its local GPU or exhausting its RAM and disk. A dedicated test gate can keep validation moving while other lanes work on gameplay or assets. Actual speedup depends on job independence, agent limits, remote machine availability and the coordinator's review capacity; no measured speedup is claimed here.
+
 ## Lessons worth reusing
 
 - Treat code and assets as separate but version-linked inputs; use exact commits, manifests, checksums and pinned stages.

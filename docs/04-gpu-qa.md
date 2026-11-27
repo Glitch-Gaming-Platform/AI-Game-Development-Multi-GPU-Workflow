@@ -34,6 +34,25 @@ A screenshot proves a frame rendered, not that it rendered on the intended GPU. 
 
 For each feature, exercise success and failure paths, pause/resume, retry, save/load, transition, input variants and supported quality levels. Use an actual playable build with real game actions. Capture the sequence, not only the title screen. Compare source SHA and build digest across platforms. A failed or skipped gate must be reported as such.
 
+## Cross-platform and constrained-environment test matrix
+
+Choose the matrix from your intended player hardware and minimum/recommended specifications, not just the most convenient cloud SKU.
+
+| Environment | Example checks |
+| --- | --- |
+| Windows | Native package launch, Direct3D or selected backend, native dependencies, paths and permissions, controller and store integration |
+| Linux | Vulkan/OpenGL, case-sensitive paths, shared libraries, executable permissions, packaging and distribution compatibility |
+| macOS | Apple Silicon or Intel where supported, Metal or applicable graphics backend, app signing/notarization, native modules and packaged app behavior |
+| Lower-memory environment | Peak process memory, loading transitions, texture residency, recovery from memory pressure |
+| Lower GPU / VRAM tier | Frame times, shader warm-up, texture streaming, visual quality and GPU memory exhaustion |
+| CPU-constrained environment | Simulation, NPCs, physics, background streaming, input latency and loading times |
+| Storage/network-constrained environment | Cold cache, slow downloads, interruption and retry, disk-full handling, offline saves where supported |
+| Physical mobile, handheld and VR devices | Actual thermal limits, device graphics APIs, battery, touch, controller or headset behavior |
+
+Use an appropriate smaller VM or a documented resource limit for repeatable constrained tests. For example, a Linux cgroup or systemd scope can cap CPU and process memory when configured with the necessary permissions. Such caps do not reproduce every characteristic of low-end hardware. Reducing display resolution or selecting a low preset also does not simulate lower VRAM or a slower GPU. For those tests, choose real smaller GPU SKUs or actual devices. Apply limits only inside dedicated QA jobs, never to the coordinator or unrelated workers.
+
+Record the specific OS, CPU, RAM allocation, GPU, VRAM, driver, graphics API, preset and resolution. For comparative results, hold everything except the intended variable constant. Assign the same candidate SHA to multiple agents testing different environments, and return a pass/fail/blocked result for each supported platform. The coordinator must not mark the game cross-platform ready when one target remains untested.
+
 ## Performance gate
 
 Agree on a scenario, save state, resolution, graphics preset, camera path, warm-up and sample duration. Test cold start separately from steady-state and repeat the same scenario at least three times when practical. Capture:

@@ -10,6 +10,20 @@ An AI coding agent can write a shader, generate an asset or change a game mechan
 
 A fleet lets you run these jobs concurrently, preserve your main development computer for coordination, and give agents repeatable evidence of whether their changes actually work. You are renting execution hardware, not training an AI model. Eight GPUs on eight machines do not combine into one GPU or make a single shader compile eight times faster.
 
+## Three major benefits for game developers
+
+### 1. Make your game work across operating systems
+
+Developing on a Mac does not prove that the Windows or Linux build works. Give AI agents access to the actual operating systems you intend to support. They can reproduce platform-specific bugs, build native packages, test graphics APIs, and check input, filesystem behavior, saves and dependencies while development continues on your primary computer. For example, one agent can fix a Windows Direct3D issue while another checks Vulkan on Linux and you review the macOS build locally. Test packaged builds as well as development builds, and use real target devices for final compatibility checks.
+
+### 2. Develop and test in different and constrained environments
+
+A high-end development machine can hide performance and memory problems that players encounter on older computers. Create a matrix of machines with different CPU core counts, RAM, GPU models or VRAM capacities, graphics backends and operating systems. Assign agents to reproduce low-memory crashes, slow asset loading, shader stalls and performance regressions on the relevant environment. Use controlled constraints such as lower graphics presets, limited memory and storage headroom, and throttled network conditions when appropriate. A VM is useful for repeatable tests but cannot perfectly reproduce a physical phone, Steam Deck, laptop or VR headset; use actual hardware for those targets.
+
+### 3. Free your computer so more AI subagents can work in parallel
+
+When multiple subagents share one computer, their builds, browsers, game instances, Blender renders and tests compete for the same CPU, GPU, memory and disk bandwidth. Adding more agents can actually slow everyone down. Move resource-intensive jobs to dedicated servers, leaving your local computer available for coordination, code review and your own work. Independent subagents can then build, render, playtest and optimize on separate workers at the same time, rather than waiting for one machine to become available. This reduces contention and can increase completed work per hour, provided the tasks are independent and integration is coordinated. It does not remove AI service quotas or guarantee linear speedups.
+
 ## Start here
 
 1. [Understand cloud AI compute limitations and the trade-offs](docs/01-compute-and-cost.md).
